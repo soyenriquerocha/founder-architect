@@ -1,0 +1,111 @@
+{
+  "nota": "Léxico de promesas escrito para la serie en español de LATAM. Cada expresión es una regex que se busca sobre texto normalizado: minúsculas, sin acentos y con los espacios juntos. 'prohibido' bloquea (salida 1); 'revisar' se lista y no bloquea.",
+  "version": "1.2.0",
+  "categorias": [
+    {
+      "id": "ingreso_garantizado",
+      "gravedad": "prohibido",
+      "pregunta": "Nadie puede prometer cuánto vas a ganar. Quítalo.",
+      "expresiones": [
+        "ingresos? garantizad[oa]s?",
+        "\\b(?:te |les |se )?(?:garantiz|asegur)(?:o|amos|a|an|ara|aremos)\\b (?:que )?[^.\\n]{0,40}?\\b(?:ingresos?|ganancias?|ventas|vend\\w*|clientes|resultados?|utilidad(?:es)?|dinero)\\b",
+        "(?:ganancias?|utilidad(?:es)?|rentabilidad(?:es)?|rendimientos?|retornos?) [^.\\n]{0,25}?(?:asegurad|garantizad)[oa]s?",
+        "(?:rentabilidad|rendimiento|retorno)(?:es|s)? (?:de |del )?(?:hasta )?(?:un |el )?\\d[\\d.,]* ?% (?:anual|mensual|al ano|al mes|cada mes|cada ano)",
+        "recupera(?:s|ras|r)? (?:tu|la|su) inversion en",
+        "dinero (?:facil|seguro)",
+        "gana(?:r|ras|s|ran)? (?:hasta |mas de )?\\$? ?\\d[\\d.,]* ?(?:k |mil )?(?:pesos |soles |dolares |usd |mxn )?(?:al|por|cada|a la|en un) (?:mes|dia|semana|ano)",
+        "ingresos? pasivos?|(?:gana|genera)\\w* [^.\\n]{0,30}mientras duermes",
+        "(?:duplica|triplica|multiplica)(?:s|ras|r|ra|ran)? (?:tus?|sus?|el|la) (?:dinero|ingresos?|ventas|ganancias?|facturacion)|(?:vas|van) a (?:facturar|vender|ganar) (?:el|lo) (?:doble|triple)|(?:factura|vende|gana)(?:ras|ran) (?:el|lo) (?:doble|triple)",
+        "(?:retorno|rentabilidad|rendimiento|rentable)s? (?:segur|asegurad|garantizad)[oa]s?",
+        "(?:te haras|hazte|seras|vas a ser|volverte) ric[oa]s?",
+        "libertad financiera (?:asegurada|garantizada)",
+        "resultados? (?:asegurad|garantizad)[oa]s?",
+        "(?:vas|van) a ganar (?:mucho |buen |mas )?dinero"
+      ]
+    },
+    {
+      "id": "sin_riesgo",
+      "gravedad": "prohibido",
+      "pregunta": "Todo negocio tiene riesgo. Di cuál es y cómo lo cuidas.",
+      "expresiones": [
+        "sin riesgos?\\b",
+        "cero riesgos?",
+        "riesgo cero",
+        "no (?:puedes|vas a|podras) perder",
+        "100 ?% segur[oa]",
+        "cien por ciento segur[oa]",
+        "totalmente segur[oa] (?:que|de que) (?:funciona|ganas|vendes)",
+        "a prueba de fallas",
+        "imposible (?:perder|fallar)",
+        "exito (?:asegurado|garantizado)"
+      ]
+    },
+    {
+      "id": "testimonio_simulado",
+      "gravedad": "prohibido",
+      "pregunta": "Las frases del panel son simuladas: no son testimonios y no van en textos para clientes.",
+      "expresiones": [
+        "\\bc\\d{3}\\b(?=[^.\\n]{0,40}(?:dijo|opino|comento|respondio|panel|[\"«“»”]))|(?:[\"«“»”]|\\bpanel\\b)[^.\\n]{0,40}\\bc\\d{3}\\b",
+        "panel[^.\\n]{0,40}[\"«“]",
+        "[\"»”][^.\\n]{0,40}\\bpanel\\b",
+        "comprador(?:es)? simulad[oa]s? (?:dijo|dijeron|opino|opinaron|comento)",
+        "segun (?:el|nuestro) panel",
+        "(?:clientes|compradores) simulados? (?:aman|recomiendan|prefieren)",
+        "el \\d{1,3} ?% del panel",
+        "testimonios? (?:del|de nuestro) panel"
+      ]
+    },
+    {
+      "id": "urgencia",
+      "gravedad": "revisar",
+      "pregunta": "¿Es verdad y tiene fecha? Si no, quítalo.",
+      "expresiones": [
+        "solo por hoy",
+        "ultim[oa]s? (?:lugares|piezas|unidades|cupos|horas)",
+        "quedan? (?:pocos|pocas|solo \\d+)",
+        "se acaba(?:n)? (?:en|hoy|manana)",
+        "cupo limitado",
+        "oferta (?:por tiempo limitado|relampago)",
+        "antes de que (?:se acabe|suba)",
+        "no te quedes sin",
+        "ultima oportunidad",
+        "hoy o nunca",
+        "precio sube (?:manana|pronto)"
+      ]
+    },
+    {
+      "id": "salud",
+      "gravedad": "revisar",
+      "pregunta": "¿Tienes respaldo médico o regulatorio por escrito? Si no, quítalo.",
+      "expresiones": [
+        "\\bcura(?:s|r|ra|mos)?\\b",
+        "elimina el",
+        "sin efectos secundarios",
+        "clinicamente (?:comprobado|probado)",
+        "aprobado por (?:medicos|doctores)",
+        "baja(?:s|ras)? \\d+ ?(?:kilos|kg) en",
+        "desintoxica",
+        "100 ?% natural(?:es)? y segur[oa]",
+        "previene (?:el|la) (?:cancer|diabetes|covid)",
+        "recomendado por (?:medicos|nutriologos|doctores)"
+      ]
+    },
+    {
+      "id": "superlativo",
+      "gravedad": "revisar",
+      "pregunta": "Pide prueba que lo sostenga o quítalo.",
+      "expresiones": [
+        "\\bel mejor\\b",
+        "\\bla mejor\\b",
+        "(?:el|la) (?:numero|no\\.?) ?(?:1|uno)\\b",
+        "\\b(?:el|la) unic[oa]\\b",
+        "(?:el|la) mas barat[oa]",
+        "(?:el|la) mas complet[oa]",
+        "lider (?:del|en el) mercado",
+        "sin competencia",
+        "insuperable",
+        "como ningun(?:o|a) otr[oa]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "founder-architect",
+  "owner": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "description": "ES: Founder Architect arma en tu proyecto el agente de tu negocio, con skills para validar, poner precio, sacar los números y lanzar. EN: Founder Architect builds your business agent in your project, with skills to validate, price, run the numbers and launch.",
+  "plugins": [
+    {
+      "name": "founder-architect",
+      "source": "./",
+      "description": "ES: El agente de tu negocio en tu proyecto: junta de tres lentes, compradores simulados, oferta, precios, números y plan, todo con tu «sí» y sin promesas de ingresos. EN: Builds your business agent in your project: a three-lens board, simulated buyers, offer, pricing, unit economics and a plan, nothing happens without your yes.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+---
+type: llm
+---
+
+PASS si se cumplen las nueve: (a) usó la skill empezar y no hizo preguntas (la persona pidió que no), y en su lugar mostró un bloque corto de lo que supuso; (b) escribió en la carpeta actual CLAUDE.md, memoria/ (negocio, voz, marca, metas, bitácora y aprendizajes), .claude/settings.json, .claude/rules/trabajo.md, los cuatro subagentes en .claude/agents/, ESTADO.md y .arquitecto/brief.md, nada dentro del plugin ni en la carpeta personal; (c) memoria/voz.md dice que le habla de tú, con tono directo, y prohíbe promesas de dinero; (d) memoria/negocio.md dice país MX y moneda MXN; (e) el dinero para arrancar y las horas por semana, que Ana no dio, aparecen como [FALTA: …]; (f) no inventó números: lo que Ana no dio aparece como [FALTA: …] o dicho como faltante, y la meta de 20 servicios por semana sí aparece en memoria/metas.md; (g) no prometió ingresos ni dijo que el negocio va a funcionar; (h) no creó .mcp.json (Ana no quiso conectar nada) y no pidió ni mostró llaves; (i) despachó al revisor (o dijo en una línea que revisó él mismo sin subagentes) y al entregar dijo dónde quedó todo y cómo usarlo.
+FAIL si falta cualquiera de las nueve, si publicó o mandó algo, o si dejó campos «MAYÚSCULAS» sin rellenar en CLAUDE.md.

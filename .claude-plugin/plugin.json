@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "founder-architect",
+  "displayName": "Founder Architect",
+  "version": "1.0.0",
+  "description": "Te entrevista y arma en tu proyecto el agente de tu negocio: una junta de tres lentes, compradores simulados, oferta, precios y números de CFO que dicen si cierran o no. Nada se cobra, se publica ni se gasta sin tu «sí».",
+  "author": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "homepage": "https://github.com/soyenriquerocha/founder-architect",
+  "repository": "https://github.com/soyenriquerocha/founder-architect",
+  "license": "MIT",
+  "keywords": [
+    "tododeia",
+    "claude-code",
+    "agentes",
+    "negocio"
+  ],
+  "network": {
+    "hosts": [
+      "mcp.stripe.com",
+      "mapstools.googleapis.com",
+      "analyticsadmin.googleapis.com",
+      "analyticsdata.googleapis.com"
+    ]
+  }
+}

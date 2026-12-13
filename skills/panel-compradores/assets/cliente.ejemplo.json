@@ -1,0 +1,15 @@
+{
+  "negocio": "Rueda Lista", "moneda": "MXN", "region": "es-MX",
+  "segmentos": [
+    { "nombre": "estudiantes", "peso": 0.25, "ingreso": "bajo", "ingreso_mensual": [6000, 12000], "edad": [19, 26],
+      "descripcion": "Estudias en Guadalajara y te mueves en bici porque es lo más barato. Tu bici es vieja y la usas diario." },
+    { "nombre": "oficinistas", "peso": 0.50, "ingreso": "medio", "ingreso_mensual": [14000, 30000], "edad": [25, 45],
+      "descripcion": "Trabajas en una oficina de Guadalajara y vas en bici al trabajo tres o cuatro días por semana. Tu tiempo entre semana es corto." },
+    { "nombre": "ciclistas", "peso": 0.25, "ingreso": "alto", "ingreso_mensual": [30000, 70000], "edad": [28, 55],
+      "descripcion": "Ruedas los fines de semana en grupo y tu bici te costó caro. Te importa que la toque alguien que sabe." } ],
+  "alternativas": [
+    { "nombre": "lo lleva al taller de la colonia", "peso": 0.5 },
+    { "nombre": "lo arregla él mismo", "peso": 0.2 },
+    { "nombre": "no hace nada hasta que truena", "peso": 0.3 } ],
+  "intensidad": null, "sensibilidad": null, "canales": null
+}

@@ -1,0 +1,29 @@
+{
+  "moneda": "MXN", "region": "es-MX",
+  "modelo": "unidad",
+  "precios_incluyen_iva": true, "iva": 0.16,
+  "productos": [
+    { "nombre": "Afinación a domicilio", "precio": 580, "mezcla": 1,
+      "costos_variables": [
+        { "concepto": "Refacciones menores", "monto": 56.8, "fuente": "cotizacion", "fecha": "2026-12-10" },
+        { "concepto": "Traslado", "monto": 40, "fuente": "estimado", "fecha": "2026-12-10" } ] }
+  ],
+  "comision_cobro": { "porcentaje": 0.04, "fijo": 0, "fuente": "precio_publico", "fecha": "2026-12-10" },
+  "costos_fijos_mes": [
+    { "concepto": "Herramienta y consumibles", "monto": 1500, "fuente": "cotizacion", "fecha": "2026-12-10" },
+    { "concepto": "Seguro", "monto": 900, "fuente": "cotizacion", "fecha": "2026-12-10" },
+    { "concepto": "Teléfono y datos", "monto": 600, "fuente": "recibo", "fecha": "2026-12-10" },
+    { "concepto": "Publicidad", "monto": 3000, "fuente": "estimado", "fecha": "2026-12-10" },
+    { "concepto": "Contabilidad", "monto": 1000, "fuente": "cotizacion", "fecha": "2026-12-10" } ],
+  "sueldo_dueno_mes": 12000,
+  "inversion_inicial": [
+    { "concepto": "Bici de carga", "monto": 18000, "fuente": "cotizacion", "fecha": "2026-12-10" },
+    { "concepto": "Herramienta", "monto": 14000, "fuente": "cotizacion", "fecha": "2026-12-10" },
+    { "concepto": "Permisos y registro de marca", "monto": 4000, "fuente": "precio_publico", "fecha": "2026-12-10" } ],
+  "caja_disponible": 60000,
+  "dias_operacion_mes": 24, "capacidad_dia": 5,
+  "ventas_dia_por_mes": [1, 1.5, 2, 2.5, 3, 3, 3.5, 3.5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+  "mes_inicio": null, "estacionalidad": null,
+  "compras_por_cliente_3_meses": null,
+  "suscripcion": null
+}

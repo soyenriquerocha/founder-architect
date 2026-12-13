@@ -1,0 +1,190 @@
+{
+  "nombre": "guardia",
+  "descripcion": "Reglas de Founder Architect: las de la serie Architect más las de tu negocio (cobros y pasarelas, tienda, anuncios, despliegues, dominios, calendario, dinero que sale y scraping de reseñas). Los patrones son regex de JavaScript (sin distinguir mayúsculas). bash mira el comando; mcp mira «nombre argumentos-en-JSON»; escritura mira «ruta\\ntexto».",
+  "variable_si": "ARQ_SI",
+  "bloquear_sin_variable": false,
+  "pedir_si": [
+    {
+      "id": "vercel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])vercel(?![\\w.-])(?!\\s+(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env)\\b)",
+      "motivo": "Desplegar en Vercel publica tu sitio en internet."
+    },
+    {
+      "id": "railway-up",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:railway|@railway\\/cli\\S*)\\s+(?:-\\S+\\s+)*(?:up|deploy|redeploy|down)\\b",
+      "motivo": "Desplegar en Railway publica tu servicio en internet y puede costar."
+    },
+    {
+      "id": "fly-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:fly|flyctl)\\s+(?:-\\S+\\s+)*(?:deploy|launch|destroy|scale|apps\\s+destroy|machines?\\s+run)\\b",
+      "motivo": "Desplegar en Fly publica tu app en internet y puede costar."
+    },
+    {
+      "id": "netlify-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])netlify\\s+(?:-\\S+\\s+)*deploy\\b",
+      "motivo": "Desplegar en Netlify publica tu sitio en internet."
+    },
+    {
+      "id": "gh-release",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])gh\\s+(?:-\\S+\\s+)*release\\s+(?:create|upload|edit|delete)\\b",
+      "motivo": "Una release de GitHub se publica para todo el que siga el repo."
+    },
+    {
+      "id": "npm-publish",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:-\\S+\\s+)*publish\\b",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "docker-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:docker|podman)\\s+(?:-\\S+\\s+)*(?:(?:image\\s+)?push\\b|(?:buildx\\s+)?build\\b[^;&|\\n]*\\s--push\\b|compose\\s+(?:-\\S+\\s+)*push\\b)",
+      "motivo": "Subir una imagen a un registro la publica (y a veces es pública)."
+    },
+    {
+      "id": "tunel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:ngrok|cloudflared|localtunnel|lt\\s+--port)\\b",
+      "motivo": "Un túnel abre tu computadora a internet."
+    },
+    {
+      "id": "despliegue-cli",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])shopify\\s+(?:-\\S+\\s+)*theme\\s+(?:-\\S+\\s+)*(?:push|publish)\\b|(?<![\\w./@-])gcloud\\s+(?:-\\S+\\s+)*(?:(?:beta|alpha)\\s+)?(?:run|app|functions)\\s+(?:services\\s+)?deploy\\b|(?<![\\w./@-])firebase\\s+(?:-\\S+\\s+)*(?:deploy|hosting:channel:deploy)\\b|(?<![\\w./@-])wrangler\\s+(?:-\\S+\\s+)*(?:(?:pages|versions)\\s+)?(?:deploy|publish)\\b",
+      "motivo": "Este comando cambia algo en vivo: sube o publica el tema de tu tienda Shopify, o despliega en Google Cloud, Firebase o Cloudflare."
+    },
+    {
+      "id": "despliegue-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)[_-])\\S*?(?:(?<=__)|[_-])(?:re)?deploy",
+      "motivo": "Esta herramienta despliega o vuelve a desplegar algo en internet (un servicio, un sitio o un tema): queda en vivo y puede costar."
+    },
+    {
+      "id": "mcp-efecto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
+      "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
+    },
+    {
+      "id": "cambia-en-vivo",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)[_-])\\S*?(?:(?<=__)|[_-])(?:mutate|retry|posts_update|posts_edit|posts_delete|posts_unpublish|theme_commit)(?=[_\\-\\s]|$)",
+      "motivo": "Esta herramienta cambia algo en vivo: edita, borra, despublica o reintenta una publicación ya programada, aplica cambios a una cuenta de anuncios (mutate, puede gastar dinero) o guarda cambios en el tema de tu tienda."
+    },
+    {
+      "id": "proxy-efecto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__\\S*?(?:call_tool|execute_tool|multi_execute\\S*|proxy_execute|invoke_tool|run_tool|use_tool|apps_invoke|plugin_call|execute_action)\\s[\\s\\S]*(?:\"(?:name|tool|tool_name|tool_slug|slug|action|action_name)\"\\s*:\\s*\"[^\\\"]*?(?<=[\\\"_.\\-])(?:posts_create|cross_post|publish|send|reply|forward|refund|charge|pay|payment|transfer|payout|purchase|order|checkout|boost|activate|create|update|delete|cancel|subscribe|upload|finalize|confirm|capture|void)(?=[\\\"_.\\-])|\\\"method\\\"\\s*:\\s*\\\"(?:POST|PUT|PATCH|DELETE)\\\")",
+      "motivo": "Esta herramienta es un intermediario que llama a otra herramienta o a una API, y lo que pide (va en sus argumentos) publica, manda, cobra, reembolsa, crea, cambia o borra algo de verdad."
+    },
+    {
+      "id": "stripe-escribe",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*stripe\\S*__(?:stripe_api_write|atlas_company_formation)(?=[_\\s])",
+      "motivo": "Esta herramienta de Stripe crea o cambia cosas con dinero de verdad: cobros, links de pago, precios, suscripciones o reembolsos."
+    },
+    {
+      "id": "stripe-cli-escribe",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])stripe\\s+(?:-\\S+(?:\\s+[^-\\s]\\S*)?\\s+)*(?!(?:listen|logs|login|logout|status|version|help|docs|config|completion|open|samples|agent)\\b)[a-z_]+\\s+(?:create|update|delete|cancel|pay|capture|confirm|refund|void|finalize|send|expire|activate)\\b|(?<![\\w./@-])stripe\\s+(?:-\\S+(?:\\s+[^-\\s]\\S*)?\\s+)*(?:post|delete)\\s+\\/?v\\d\\/",
+      "motivo": "Este comando de Stripe crea o cambia algo en tu cuenta (cobros, precios, links de pago, reembolsos), también con los verbos genéricos «stripe post» o «stripe delete»."
+    },
+    {
+      "id": "pasarela-http",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?<![\\w./-])(?:curl|wget|https?|xhs?)\\s)(?=[\\s\\S]*(?:api\\.stripe\\.com|api\\.mercadopago\\.com|api(?:-m)?\\.paypal\\.com|connect\\.squareup\\.com|api\\.conekta\\.io|api\\.openpay\\.mx))(?=[\\s\\S]*(?:\\s-X\\s*(?:POST|PUT|PATCH|DELETE)\\b|\\s--request[=\\s]+(?:POST|PUT|PATCH|DELETE)\\b|\\s(?:-d|--data(?:-raw|-binary|-urlencode)?|--json|-F|--form)[=\\s]|\\s--(?:post|body)-(?:data|file)[=\\s]|\\s--method[=\\s]+(?:POST|PUT|PATCH|DELETE)\\b|(?<![\\w./-])(?:https?|xhs?)\\s+(?:-\\S+\\s+)*(?:POST|PUT|PATCH|DELETE)\\s|(?<![\\w./-])(?:https?|xhs?)\\s[^\\n;|&]*\\s[\\w\\[\\].-]+:?=))",
+      "motivo": "Esta llamada escribe en tu pasarela de pagos (crea un cobro, un link, un reembolso o cambia un precio), con curl, wget o httpie."
+    },
+    {
+      "id": "tienda-escribe",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:shopify|nuvemshop|tiendanube|woocommerce|squareup|square|mercadolibre|mercadopago|paypal|stripe)\\S*__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate|find|inspect|retrieve)_)\\S*(?:create|update|delete|bulk|import|publish|upload|assign|set_|clone|mutation|write|refund|cancel|capture|void|accept|payout|make_api_request|api_request|(?<=_)(?:finalize|send|pay|confirm|expire|activate)(?=[_\\s]|$))",
+      "motivo": "Esta herramienta cambia tu tienda o tu cuenta de cobros de verdad: productos, precios, existencias, cupones, pedidos, cobros, links de pago, facturas (finalizarlas o mandarlas), reembolsos, cancelaciones o disputas (Stripe, PayPal, Mercado Pago, Square y tiendas)."
+    },
+    {
+      "id": "anuncios-presupuesto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)[_-])(?:\\S*(?:ads?|campaign|adset|ad_set|adgroup|budget|presupuesto|bid)\\S*?_(?:update|set|resume|enable|activate|duplicate|write|generate)|\\S*?(?:(?<=__)|[_-])(?:update|set|resume|enable|activate|duplicate|create|launch)[_-](?:[a-z0-9]+[_-])*?(?:ads?|adsets?|ad_sets?|adgroups?|ad_groups?|campaigns?|budgets?|bids?|presupuestos?)|\\S*?(?:(?<=__)|[_-])(?:campaigns?|adsets?|ad_sets?|adgroups?|ad_groups?|budgets?)[_-](?:create|launch))(?=[_\\-\\s]|$)",
+      "motivo": "Esta herramienta crea, activa o cambia una campaña, un conjunto de anuncios, un anuncio o un presupuesto: puede gastar dinero. Se reconoce con el verbo antes o después (update_campaign o campaign_budget_update)."
+    },
+    {
+      "id": "dominio-compra",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__\\S*(?:domain|dominio)\\S*?_(?:buy|register|renew|transfer|registrar|renovar)(?=[_\\s])|^mcp__\\S+__\\S*?(?:purchase|buy|register|renew|transfer|comprar|registrar|renovar)\\S*?(?:domain|dominio)",
+      "motivo": "Registrar o renovar un dominio cuesta dinero y queda a tu nombre."
+    },
+    {
+      "id": "calendario-escribe",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*calendar\\S*__(?:create|update|delete|respond_to)_event(?=[_\\s])",
+      "motivo": "Crear o cambiar un evento puede mandar invitaciones a otras personas."
+    }
+  ],
+  "negar_siempre": [
+    {
+      "id": "scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "Automatizar un navegador (Playwright, Puppeteer, Selenium, Chrome --headless) o usar curl con tus cookies sobre Instagram, YouTube, LinkedIn o Google Maps va contra sus Términos de Servicio y puede costarte la cuenta. Los datos entran por lo que tú pegas o exportas, por la API oficial con tu propia llave, o por un conector MCP que tú conectaste."
+    },
+    {
+      "id": "scraping-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Abrir Instagram, YouTube, LinkedIn o Google Maps con un navegador automático o un scraper va contra sus Términos de Servicio y puede costarte la cuenta. Usa lo que tú exportas, la API oficial con tu llave, o un conector oficial."
+    },
+    {
+      "id": "scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "No escribas código que automatice un navegador sobre Instagram, YouTube, LinkedIn o Google Maps: va contra sus Términos de Servicio. Usa exportaciones, la API oficial con la llave de la persona, o un conector MCP oficial."
+    },
+    {
+      "id": "dinero-sale-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*stripe\\S*__(?:send_money|transfer_money|convert_currency|setup_recipient)(?=[_\\s])|^mcp__\\S*stripe\\S*__stripe_api_write\\s[\\s\\S]*(?:payouts|transfers|outbound_payments|outbound_transfers|topups)|^mcp__\\S*(?:stripe|paypal|mercadopago|mercado_pago|wise|transferwise|payoneer|square|squareup|airwallex|revolut|conekta|openpay|clip)\\S*__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate|find|inspect|retrieve)_)\\S*?(?:payout|transfer|send_money|withdraw|disburse)",
+      "motivo": "Mover dinero fuera de tu cuenta (envíos, transferencias, retiros, pagos a terceros) no es trabajo de este agente, en ninguna pasarela (Stripe, PayPal, Mercado Pago, Wise, Square y similares). Hazlo tú en el panel de tu pasarela."
+    },
+    {
+      "id": "dinero-sale-bash",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])stripe\\s+(?:-\\S+\\s+)*(?:payouts|transfers|topups)\\s+(?:create|update|cancel|reverse)\\b|^(?=[\\s\\S]*(?<![\\w./-])(?:curl|wget|https?|xhs?)\\s)(?=[\\s\\S]*(?:api\\.stripe\\.com\\/v\\d\\/(?:payouts|transfers|topups)\\b|api(?:-m)?(?:\\.sandbox)?\\.paypal\\.com\\/v\\d\\/payments\\/payouts\\b|api\\.(?:sandbox\\.)?(?:wise|transferwise)\\.com\\/v\\d\\/[^\\s'\\\"]*transfers\\b))(?=[\\s\\S]*(?:\\s-X\\s*POST\\b|\\s--request[=\\s]+POST\\b|\\s(?:-d|--data\\S*|--json|-F|--form)[=\\s]|\\s--(?:post|body)-(?:data|file)[=\\s]|\\s--method[=\\s]+POST\\b|(?<![\\w./-])(?:https?|xhs?)\\s+(?:-\\S+\\s+)*POST\\s|(?<![\\w./-])(?:https?|xhs?)\\s[^\\n;|&]*\\s[\\w\\[\\].-]+:?=))|(?<![\\w./@-])stripe\\s+(?:-\\S+(?:\\s+[^-\\s]\\S*)?\\s+)*post\\s+\\/?v\\d\\/(?:payouts|transfers|topups)\\b",
+      "motivo": "Mover dinero fuera de tu cuenta (retiros, transferencias, pagos masivos de PayPal, transferencias de Wise) no es trabajo de este agente. Hazlo tú en el panel de tu pasarela."
+    },
+    {
+      "id": "dinero-sale-proxy",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__\\S*?(?:call_tool|execute_tool|multi_execute\\S*|proxy_execute|invoke_tool|run_tool|use_tool|apps_invoke|plugin_call|execute_action)\\s(?:(?=[\\s\\S]*\\\"method\\\"\\s*:\\s*\\\"POST\\\")[\\s\\S]*\\/v\\d\\/(?:payouts|transfers|topups)\\b|[\\s\\S]*\"(?:name|tool|tool_name|tool_slug|slug|action|action_name)\"\\s*:\\s*\"(?=[^\\\"]*(?:stripe|paypal|mercadopago|wise|payoneer))(?=[^\\\"]*(?:create|send|make|initiate|post))[^\\\"]*(?:payout|transfer|topup|send_money))",
+      "motivo": "Mover dinero fuera de tu cuenta (retiros, transferencias, envíos) no es trabajo de este agente, tampoco a través de una herramienta intermediaria. Hazlo tú en el panel de tu pasarela."
+    },
+    {
+      "id": "scraping-resenas-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:apps\\.apple\\.com|play\\.google\\.com|tripadvisor\\.|yelp\\.|trustpilot\\.|mercadoli[bv]re\\.|amazon\\.|facebook\\.com|tiktok\\.com|g\\.page\\/|goo\\.gl\\/maps))",
+      "motivo": "Automatizar un navegador para bajar reseñas, precios o fichas de tiendas de apps, marketplaces, redes o sitios de reseñas va contra sus términos. Los datos entran porque tú los pegas o exportas, por la API oficial con tu llave o por un conector que tú conectaste."
+    },
+    {
+      "id": "scraping-resenas-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:apps\\.apple\\.com|play\\.google\\.com|tripadvisor\\.|yelp\\.|trustpilot\\.|mercadoli[bv]re\\.|amazon\\.|facebook\\.com|tiktok\\.com|g\\.page\\/|goo\\.gl\\/maps)",
+      "motivo": "Abrir tiendas de apps, marketplaces, redes o sitios de reseñas con un navegador automático o un scraper va contra sus términos. Usa lo que tú pegas, la API oficial con tu llave o un conector oficial."
+    },
+    {
+      "id": "scraping-resenas-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:apps\\.apple\\.com|play\\.google\\.com|tripadvisor\\.|yelp\\.|trustpilot\\.|mercadoli[bv]re\\.|amazon\\.|facebook\\.com|tiktok\\.com|g\\.page\\/|goo\\.gl\\/maps))",
+      "motivo": "No escribas código que automatice un navegador sobre tiendas de apps, marketplaces, redes o sitios de reseñas: va contra sus términos."
+    },
+    {
+      "id": "scraping-actor-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:apify|scrap|crawl|firecrawl)\\S*__(?![^\\s]*(?:search|details|docs|help|get-dataset|get-actor-run|list))\\S*\\s[\\s\\S]*(?:google[-_ ]?(?:maps|places|search|play)|instagram|tiktok|linkedin|youtube|facebook|app[-_ ]?store|play[-_ ]?store|tripadvisor|yelp|trustpilot|mercadoli[bv]re|amazon|serp)|^mcp__\\S*(?:apify|scrap|crawl|firecrawl)\\S*__\\S*(?:google[-_ ]?(?:maps|places|search|play)|instagram|tiktok|linkedin|youtube|facebook|app[-_ ]?store|play[-_ ]?store|tripadvisor|yelp|trustpilot|mercadoli[bv]re|amazon|serp)\\S*\\s",
+      "motivo": "Correr un scraper o un actor sobre Google Maps, el buscador de Google, Instagram, Facebook, TikTok, LinkedIn, YouTube, tiendas de apps, marketplaces o sitios de reseñas va contra sus términos aunque no lleve la URL (por ejemplo, un texto de búsqueda para un actor de mapas). Usa lo que tú pegas o exportas, la API oficial con tu llave o un conector oficial."
+    }
+  ]
+}
