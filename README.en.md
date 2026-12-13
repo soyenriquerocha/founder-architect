@@ -1,18 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-en-static.svg">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-en-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark-en.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light-en.svg">
-    <img alt="Founder Architect: your board of directors. Three lenses vote on a proposal and a decision comes out" src="assets/hero-dark-en.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-en-static.svg">
+    <img alt="Founder Architect: it interviews you and builds your pocket board: offer, pricing, competition and launch" src="assets/hero-en.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Claude_Code-Plugin-FA8625?style=for-the-badge&logo=claude&logoColor=white&labelColor=0A0A0B" alt="Claude Code plugin"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge&labelColor=0A0A0B" alt="MIT License"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-FA8625?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-0A0A0B?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-0A0A0B?style=for-the-badge&labelColor=0A0A0B" alt="Español"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-FA8625?style=for-the-badge&labelColor=0A0A0B" alt="English"></a>
 </p>
 
 <p align="center"><b>You walk away with your board: three lenses that debate your idea, simulated buyers who tell you why they wouldn't buy, and your business numbers made clear.</b></p>
@@ -42,6 +39,11 @@ stand, or which piece of data is missing.
 ## What it looks like
 
 The plugin talks to you in Spanish; this is the same conversation in English.
+
+<p align="center"><img src="assets/conversacion-en.svg" alt="Example conversation with Founder Architect" width="100%"></p>
+
+<details>
+<summary>Show the conversation as text</summary>
 
 ```text
 You       I have an idea: fixing bikes at people's homes in Guadalajara. no idea where to start
@@ -75,6 +77,8 @@ Claude    (… the three lenses write their memos and reply to each other …)
           as a «yes» if 4 leave a deposit. Do you approve it?
 ```
 
+</details>
+
 ## Quick start
 
 In your terminal:
@@ -89,9 +93,16 @@ Or inside Claude Code: `/plugin marketplace add soyenriquerocha/founder-architec
 Then open **your project folder** in Claude Code and type `/founder-architect:empezar`, or just say it: "set up my
 board" («arma mi junta»). The interview takes a few minutes.
 
+<p align="center"><img src="assets/como-funciona-en.svg" alt="How Founder Architect works in 5 steps: interview, plan, your yes, your agent and weekly improvement" width="100%"></p>
+
 ## What it builds for you
 
 Everything stays in your project, never inside the plugin:
+
+<p align="center"><img src="assets/tu-agente-en.svg" alt="The folder Founder Architect builds in your project" width="100%"></p>
+
+<details>
+<summary>Show the tree as text</summary>
 
 ```
 CLAUDE.md                     who you are, what your agent does, its rules and which skill to use when
@@ -106,6 +117,8 @@ ESTADO.md                     what was done, what's next and what was decided
 env.example                   the list of keys, empty and commented
 ```
 
+</details>
+
 - **`CLAUDE.md`** is the sheet Claude reads every time you open the folder. Under 200 lines.
 - **`memoria/`** is your agent's notebook. You can read it and change it whenever you want.
 - **`trabajo/`** keeps each piece with a receipt: what it is, where each number came from and what's missing.
@@ -117,6 +130,11 @@ env.example                   the list of keys, empty and commented
 Three stages: **Is it worth it?** (junta, competencia, panel) · **Do the numbers work?** (precios, oferta, cfo) ·
 **How does it launch?** (marca, marketing, operaciones, lanzamiento, plan).
 
+<p align="center"><img src="assets/skills-en.svg" alt="Founder Architect skills: what you say and what happens" width="100%"></p>
+
+<details>
+<summary>Show the skills table</summary>
+
 | What you say | What happens |
 |---|---|
 | "set up my board", "I want a partner to think through my business" | `empezar` interviews you and writes your agent's folder |
@@ -125,7 +143,7 @@ Three stages: **Is it worth it?** (junta, competencia, panel) · **Do the number
 | "would they buy it?" | First it tells you what it will cost; then `panel-compradores` opens simulated buyers in waves, with a control group |
 | "people ask but nobody buys" | `oferta`: blockers, bundle, costed guarantee and a retest with the same panel |
 | "how much should I charge?" | `precios`: the range your customer accepts, crossed with competitors and margin |
-| "am I making or losing money?" | `cfo`: what each sale leaves you, break-even, cash needed and how much you can take |
+| "am I making or losing money?" | `cfo`: what each sale leaves you, break-even, cash needed and how long you can hold out |
 | "I need a name" | `marca`: names, what to check before registering, tagline, voice and colors |
 | "how do I get customers?" | `marketing`: positioning, channels, six weeks, hooks and budget |
 | "do I have enough time?" | `operaciones`: capacity, suppliers, procedures and risks |
@@ -133,6 +151,8 @@ Three stages: **Is it worth it?** (junta, competencia, panel) · **Do the number
 | "do the numbers work?" | `plan-de-negocio`: the plan and a three-phrase verdict |
 | "I sold, what did we learn?" | `evolucionar`: compares the real with the simulated and adjusts the memory |
 | "I want to use it without the plugin" | `exportar`: copies the skills into your project |
+
+</details>
 
 Each skill also works on its own, even if you haven't done the interview.
 
@@ -179,6 +199,8 @@ numbers on its own, you can connect an official tool:
 > the Dock or a menu, it doesn't inherit those variables and keyed connectors fail.
 
 ## How it keeps you safe
+
+<p align="center"><img src="assets/guardia-en.svg" alt="Every action goes through the guard: it goes through, asks you or refuses" width="100%"></p>
 
 - **Nothing goes out without your «yes».** Publishing, sending messages or spending always starts as a draft. The
   guard (a program that checks every action before it happens) asks your permission to create charges, payment links,

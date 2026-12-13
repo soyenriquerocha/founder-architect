@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "founder-architect",
   "displayName": "Founder Architect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Te entrevista y arma en tu proyecto el agente de tu negocio: una junta de tres lentes, compradores simulados, oferta, precios y números de CFO que dicen si cierran o no. Nada se cobra, se publica ni se gasta sin tu «sí».",
   "author": {
     "name": "Enrique Rocha",

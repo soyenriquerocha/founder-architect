@@ -1,10 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="assets/hero-dark-static.svg">
-    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="assets/hero-light-static.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Founder Architect: tu junta directiva. Tres lentes votan una propuesta y sale una decisión" src="assets/hero-dark.svg" width="100%">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg">
+    <img alt="Founder Architect: te entrevista y arma tu junta directiva de bolsillo: oferta, precios, competencia y lanzamiento" src="assets/hero.svg" width="100%">
   </picture>
 </p>
 
@@ -40,6 +37,11 @@ script. No te dice que vas a ganar: te dice si los números cierran, si así no 
 
 ## Así se ve
 
+<p align="center"><img src="assets/conversacion.svg" alt="Conversación de ejemplo con Founder Architect" width="100%"></p>
+
+<details>
+<summary>Ver la conversación como texto</summary>
+
 ```text
 Tú        tengo una idea: arreglar bicis a domicilio en Guadalajara. no sé por dónde empezar
 
@@ -71,6 +73,8 @@ Claude    (… los tres lentes escriben su memo y se replican …)
           oficinas; cuenta como «sí» si 4 dejan anticipo. ¿Lo apruebas?
 ```
 
+</details>
+
 ## Inicio rápido
 
 En tu terminal:
@@ -85,9 +89,16 @@ O dentro de Claude Code: `/plugin marketplace add soyenriquerocha/founder-archit
 Después abre **la carpeta de tu proyecto** en Claude Code y escribe `/founder-architect:empezar`, o dilo en palabras normales:
 «arma mi junta». La entrevista toma unos minutos.
 
+<p align="center"><img src="assets/como-funciona.svg" alt="Cómo funciona Founder Architect en 5 pasos: entrevista, plan, tu sí, tu agente y mejora semanal" width="100%"></p>
+
 ## Qué te arma
 
 Todo queda en tu proyecto, nunca dentro del plugin:
+
+<p align="center"><img src="assets/tu-agente.svg" alt="La carpeta que arma Founder Architect en tu proyecto" width="100%"></p>
+
+<details>
+<summary>Ver el árbol como texto</summary>
 
 ```
 CLAUDE.md                     quién eres, qué hace tu agente, sus reglas y qué skill usar cuándo
@@ -102,6 +113,8 @@ ESTADO.md                     qué se hizo, qué sigue y qué se decidió
 env.example                   la lista de llaves, vacía y comentada
 ```
 
+</details>
+
 - **`CLAUDE.md`** es la hoja que Claude lee cada vez que abres la carpeta. Menos de 200 líneas.
 - **`memoria/`** es la libreta de tu agente. Tú la puedes leer y cambiar cuando quieras.
 - **`trabajo/`** guarda cada pieza con un recibo: qué es, de dónde salió cada dato y qué falta.
@@ -112,6 +125,11 @@ env.example                   la lista de llaves, vacía y comentada
 
 Tres etapas: **¿Vale la pena?** (junta, competencia, panel) · **¿Cierra?** (precios, oferta, cfo) · **¿Cómo sale?**
 (marca, marketing, operaciones, lanzamiento, plan).
+
+<p align="center"><img src="assets/skills.svg" alt="Las skills de Founder Architect: lo que dices y lo que pasa" width="100%"></p>
+
+<details>
+<summary>Ver la tabla de skills</summary>
 
 | Lo que dices | Lo que pasa |
 |---|---|
@@ -129,6 +147,8 @@ Tres etapas: **¿Vale la pena?** (junta, competencia, panel) · **¿Cierra?** (p
 | «¿cierran los números?» | `plan-de-negocio`: el plan y un veredicto de tres frases |
 | «ya vendí, ¿qué aprendimos?» | `evolucionar`: compara lo real con lo simulado y ajusta la memoria |
 | «quiero usarlo sin el plugin» | `exportar`: copia las skills a tu proyecto |
+
+</details>
 
 Cada skill funciona sola también, aunque no hayas hecho la entrevista.
 
@@ -175,6 +195,8 @@ tus números solo, puedes conectar una herramienta oficial:
 > Dock o el menú, no hereda esas variables y los conectores con llave fallan.
 
 ## Cómo te cuida
+
+<p align="center"><img src="assets/guardia.svg" alt="Cada acción pasa por la guardia: pasa, te pregunta o se niega" width="100%"></p>
 
 - **Nada sale sin tu «sí».** Publicar, mandar mensajes o gastar siempre empieza en borrador. La guardia (un programa
   que revisa cada acción antes de que pase) te pide permiso para crear cobros, links de pago, reembolsos o
